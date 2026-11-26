@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f8f4">
   <meta name="description" content="珊迪官网 · 卡网、QQ、TG 与微信联系，一处直达。">
   <title>珊迪官网 · 常用入口</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23264031'/%3E%3Cpath d='M18 18h11v11H18zm17 0h11v11H35zM18 35h11v11H18zm17 0h11v11H35z' fill='none' stroke='%23d3f4b1' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="shandi-avatar.png">
   <script>
     try {
       if (localStorage.getItem('shandi-theme') === 'dark') {
@@ -44,7 +44,7 @@
     .skip-link:focus { transform: translateY(0); }
     .site-header { min-height: 88px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
     .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 19px; font-weight: 700; white-space: nowrap; }
-    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #264031; color: #d3f4b1; }
+    .brand-mark { display: block; flex-shrink: 0; width: 38px; height: 38px; object-fit: cover; border-radius: 12px; background: var(--surface); }
     .header-nav { display: flex; align-items: center; gap: 10px; }
     .contact-button { min-height: 44px; padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; }
     .theme-button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; }
@@ -55,7 +55,7 @@
     h1 { margin: 0 0 10px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.4; font-weight: 650; letter-spacing: -.035em; }
     h1 span { display: inline-block; color: var(--green); }
     .hero p { margin: 0; color: var(--muted); font-size: 15px; }
-    .link-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+    .link-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .link-card { display: flex; flex-direction: column; min-width: 0; min-height: 220px; padding: 25px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); transition: background-color .18s, border-color .18s; }
     .link-card:hover { border-color: var(--green); background: var(--hover); }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -105,6 +105,9 @@
     .toast.visible { opacity: 1; transform: translate(-50%, 0); }
     [hidden] { display: none !important; }
     body.has-modal { overflow: hidden; }
+    @media (max-width: 900px) {
+      .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 680px) {
       .wrap { width: calc(100% - 36px); }
       .site-header { min-height: 76px; }
@@ -126,7 +129,6 @@
     @media (max-width: 360px) {
       .wrap { width: calc(100% - 28px); }
       .brand { font-size: 16px; }
-      .brand-mark { display: none; }
       .link-card { padding: 17px; }
       .link-card h2 { font-size: 18px; }
       .card-feature h2 { font-size: 22px; }
@@ -164,7 +166,7 @@
   <div class="wrap">
     <header class="site-header">
       <a href="#main" class="brand" aria-label="珊迪官网首页">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+        <img class="brand-mark" src="shandi-avatar.png" alt="" width="38" height="38" decoding="async">
         <span>珊迪官网</span>
       </a>
       <nav class="header-nav" aria-label="主导航">
@@ -183,12 +185,22 @@
       </section>
 
       <section class="link-grid" aria-label="常用入口">
-        <a class="link-card card-feature" href="https://shop.bromk.cn/shop/shandi" target="_blank" rel="noopener noreferrer" aria-label="珊迪卡网，在新标签页打开">
+        <a class="link-card card-feature" href="https://shop.bromk.cn/shop/shandi" target="_blank" rel="noopener noreferrer" aria-label="无手续卡网1，在新标签页打开">
           <div class="card-top">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
             <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg>
           </div>
-          <h2>珊迪卡网</h2>
+          <h2>无手续卡网1</h2>
+          <p class="card-description">选购与订单查询</p>
+          <span class="feature-cta">前往卡网<svg class="icon icon-small" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+
+        <a class="link-card card-feature" href="https://99yfk.cn/shop/shandi" target="_blank" rel="noopener noreferrer" aria-label="无手续卡网2，在新标签页打开">
+          <div class="card-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+          </div>
+          <h2>无手续卡网2</h2>
           <p class="card-description">选购与订单查询</p>
           <span class="feature-cta">前往卡网<svg class="icon icon-small" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
         </a>
