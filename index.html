@@ -108,13 +108,13 @@
       .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
-      .wrap { width: calc(100% - 36px); }
-      .site-header { min-height: 76px; }
+      .wrap { display: flex; flex-direction: column; width: calc(100% - 36px); min-height: 100vh; min-height: 100dvh; }
+      .site-header { min-height: 76px; flex-shrink: 0; }
       .brand { font-size: 17px; gap: 8px; }
       .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
       .header-nav { gap: 7px; }
       .contact-button { padding-inline: 14px; }
-      main { padding-top: 20px; }
+      main { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding-block: 24px; }
       .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .link-card { min-height: 164px; padding: 16px; border-radius: 17px; }
       .link-card h2 { font-size: 20px; margin-top: 19px; }
@@ -124,7 +124,7 @@
       .card-feature .feature-cta { margin-top: 10px; font-size: 12px; }
       .card-description { font-size: 13px; }
       .notice { margin-bottom: 16px; }
-      .site-footer { margin-top: 24px; }
+      .site-footer { flex-shrink: 0; margin-top: 0; }
     }
     @media (max-width: 360px) {
       .wrap { width: calc(100% - 28px); }
