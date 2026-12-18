@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#e4ded2">
+  <meta name="theme-color" content="#f5fbff">
   <meta name="description" content="珊迪官网 · 卡网、QQ、TG 与微信联系，一处直达。">
   <title>珊迪官网 · 常用入口</title>
   <link rel="icon" type="image/png" href="shandi-avatar.png">
@@ -18,33 +18,48 @@
   </script>
   <style>
     :root {
-      --bg: #e4ded2; --surface: rgb(255 255 255 / 60%); --hover: rgb(255 255 255 / 76%);
-      --text: #1f3327; --muted: #2b3e30; --line: rgb(255 255 255 / 62%);
-      --green: #22422e; --on-green: #fff; --feature: rgb(239 246 232 / 62%);
-      --glass-soft: rgb(255 255 255 / 30%); --glass-strong: rgb(255 255 255 / 76%);
-      --veil: rgb(248 246 239 / 18%); --button-fill: rgb(34 66 46 / 82%);
-      --toast-surface: rgb(24 43 31 / 84%); --toast-text: #fff;
-      --shadow: 0 10px 30px rgb(31 44 34 / 10%);
-      --focus: #185936; color-scheme: light;
-      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --bg: #f5fbff;
+      --surface: rgb(255 255 255 / 92%);
+      --hover: #ffffff;
+      --text: #24384b;
+      --muted: #59748a;
+      --line: #dceaf4;
+      --blue-deep: #2f78ad;
+      --feature: linear-gradient(115deg, #ffffff 0%, #edf8ff 100%);
+      --glass-soft: rgb(234 246 253 / 88%);
+      --veil: rgb(248 251 253 / 78%);
+      --toast-surface: rgb(36 56 75 / 92%);
+      --toast-text: #ffffff;
+      --shadow: 0 8px 26px rgb(58 91 116 / 9%);
+      --focus: #246d9d;
+      color-scheme: light;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     }
     :root[data-theme="dark"] {
-      --bg: #17211b; --surface: rgb(26 39 30 / 64%); --hover: rgb(33 51 39 / 80%);
-      --text: #f2f6ef; --muted: #e0e9db; --line: rgb(230 245 223 / 26%);
-      --green: #d5f3be; --on-green: #193321; --feature: rgb(33 54 36 / 66%);
-      --glass-soft: rgb(14 27 18 / 30%); --glass-strong: rgb(22 36 26 / 80%);
-      --veil: rgb(9 18 13 / 26%); --button-fill: rgb(213 243 190 / 84%);
-      --toast-surface: rgb(228 240 220 / 88%); --toast-text: #193321;
-      --shadow: 0 10px 30px rgb(0 0 0 / 18%);
-      --focus: #d5f3be; color-scheme: dark;
+      --bg: #14222d;
+      --surface: rgb(25 42 56 / 92%);
+      --hover: rgb(34 57 74 / 98%);
+      --text: #edf6fc;
+      --muted: #c1d3df;
+      --line: rgb(194 222 240 / 24%);
+      --blue: #8bc9ed;
+      --blue-deep: #a9d9f4;
+      --on-blue: #143149;
+      --feature: linear-gradient(115deg, rgb(28 49 66 / 96%) 0%, rgb(31 64 84 / 96%) 100%);
+      --glass-soft: rgb(34 62 81 / 85%);
+      --veil: rgb(13 27 38 / 82%);
+      --toast-surface: rgb(228 242 250 / 94%);
+      --toast-text: #193346;
+      --shadow: 0 8px 26px rgb(0 0 0 / 18%);
+      --focus: #9ed8f7;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
-    html { min-height: 100%; background: var(--bg); }
+    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
     body { position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; margin: 0; color: var(--text); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    /* Fixed layers avoid mobile background-attachment scrolling and keep text fully opaque. */
     body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
-    body::before { z-index: -2; background: url("shandi-background.jpg") center / cover no-repeat; }
-    body::after { z-index: -1; background-image: linear-gradient(var(--veil), var(--veil)), url("shandi-background.jpg"); background-position: center; background-size: cover, contain; background-repeat: no-repeat; -webkit-backdrop-filter: blur(36px); backdrop-filter: blur(36px); }
+    body::before { z-index: -2; background: url("shandi-background.jpg") center 30% / cover no-repeat; }
+    body::after { z-index: -1; background: linear-gradient(90deg, var(--veil) 0%, var(--veil) 100%); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
     a { color: inherit; text-decoration: none; }
     button { color: inherit; font: inherit; cursor: pointer; }
     a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -53,117 +68,108 @@
     .icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .icon-small { width: 20px; height: 20px; }
     .svg-library { position: absolute; width: 0; height: 0; overflow: hidden; }
-    .wrap { width: min(960px, calc(100% - 48px)); margin-inline: auto; }
-    .skip-link { position: fixed; z-index: 10; top: 12px; left: 12px; padding: 10px 18px; background: var(--glass-strong); border-radius: 8px; transform: translateY(-180%); }
+    .skip-link { position: fixed; z-index: 10; top: 12px; left: 12px; padding: 10px 18px; border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); transform: translateY(-180%); }
     .skip-link:focus { transform: translateY(0); }
-    .site-header { min-height: 88px; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
-    .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 19px; font-weight: 700; white-space: nowrap; }
-    .brand-mark { display: block; flex-shrink: 0; width: 38px; height: 38px; object-fit: cover; border-radius: 12px; background: var(--surface); }
+    .page { position: relative; z-index: 1; width: min(1120px, calc(100% - 56px)); min-height: 100vh; min-height: 100dvh; margin-inline: auto; }
+    .site-header { height: 90px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 17px; font-weight: 750; letter-spacing: .025em; white-space: nowrap; }
+    .brand-mark { display: block; flex-shrink: 0; width: 38px; height: 38px; object-fit: cover; object-position: center; border-radius: 14px; background: var(--glass-soft); box-shadow: 0 7px 18px rgb(113 181 223 / 24%); }
     .header-nav { display: flex; align-items: center; gap: 10px; }
-    .contact-button { min-height: 44px; padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; }
-    .theme-button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--glass-soft); }
-    .contact-button:hover, .theme-button:hover { background: var(--hover); }
+    .contact-button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 14px; transition: background-color .18s, border-color .18s; }
+    .theme-button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); transition: background-color .18s, border-color .18s; }
+    .contact-button:hover, .theme-button:hover { border-color: #b6d9ef; background: var(--hover); }
     .sun-icon, [data-theme="dark"] .moon-icon { display: none; }
     [data-theme="dark"] .sun-icon { display: block; }
-    main { padding-top: 24px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-    .link-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .link-card { display: flex; flex-direction: column; min-width: 0; min-height: 190px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); transition: background-color .18s, border-color .18s; }
-    .link-card:hover { border-color: var(--green); background: var(--hover); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .card-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--glass-soft); color: var(--green); }
-    .card-arrow { width: 20px; height: 20px; color: var(--muted); }
-    .link-card h2 { margin: 22px 0 4px; font-size: 22px; line-height: 1.5; font-weight: 650; }
-    .card-description { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
-    .card-feature { background: var(--feature); }
-    .card-feature:hover { background: var(--hover); }
-    .card-feature .card-icon { width: 36px; height: 36px; border-radius: 11px; background: var(--surface); }
-    .card-feature h2 { margin-top: 14px; font-size: 20px; }
-    .feature-cta { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 12px; color: var(--green); font-size: 13px; font-weight: 600; }
-    .notice { margin-bottom: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
-    .notice summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 20px; list-style: none; cursor: pointer; border-radius: 16px; }
+    .home { min-height: calc(100vh - 91px); min-height: calc(100dvh - 91px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr); align-items: center; gap: clamp(32px, 6vw, 78px); padding: 40px 0 58px; }
+    .content { position: relative; z-index: 2; min-width: 0; padding: 20px 0; }
+    h1 { margin: 12px 0 24px; color: var(--text); font-size: clamp(42px, 4.6vw, 58px); letter-spacing: -.045em; line-height: 1.18; font-weight: 760; }
+    h1 span { color: var(--blue-deep); }
+    .link-list { display: grid; gap: 12px; max-width: 540px; }
+    .link-card { min-width: 0; min-height: 78px; display: flex; align-items: center; gap: 16px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 19px; background: var(--surface); box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
+    .link-card:hover { transform: translateY(-2px); border-color: #b6d9ef; background: var(--hover); box-shadow: 0 12px 30px rgb(58 91 116 / 12%); }
+    .link-card.card-feature { border-color: #b4d9ee; background: var(--feature); }
+    .card-icon { width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; border-radius: 15px; color: var(--blue-deep); background: var(--glass-soft); }
+    .card-feature .card-icon { color: #ffffff; background: linear-gradient(145deg, #4b95c7, #2f78ad); }
+    .link-copy { min-width: 0; display: grid; gap: 4px; }
+    .link-label { font-size: 15px; line-height: 1.4; font-weight: 720; letter-spacing: .01em; }
+    .card-description { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+    .feature-cta { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: var(--blue-deep); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .feature-cta .icon { width: 18px; height: 18px; }
+    .card-arrow { width: 20px; height: 20px; margin-left: auto; color: #8fa9bc; transition: transform .18s ease, color .18s ease; }
+    .link-card:hover .card-arrow { transform: translateX(3px); color: var(--blue-deep); }
+    .feature-cta + .card-arrow { margin-left: 0; }
+    .notice { margin-top: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+    .notice summary { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 18px; list-style: none; cursor: pointer; border-radius: 16px; font-size: 14px; font-weight: 650; }
     .notice summary::-webkit-details-marker { display: none; }
     .notice summary:hover { background: var(--hover); }
-    .notice-lead { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 600; }
+    .notice-lead { display: flex; align-items: center; gap: 10px; }
+    .notice-lead .icon { color: var(--blue-deep); }
     .notice-chevron { width: 18px; height: 18px; color: var(--muted); transition: transform .18s; }
     .notice[open] .notice-chevron { transform: rotate(180deg); }
-    .notice-copy { padding: 0 20px 20px; color: var(--muted); font-size: 14px; line-height: 1.9; overflow-wrap: anywhere; }
+    .notice-copy { padding: 0 18px 18px; color: var(--muted); font-size: 13px; line-height: 1.85; overflow-wrap: anywhere; }
     .notice-copy p { margin: 8px 0 0; }
-    .notice-title { color: var(--text); font-weight: 600; }
-    .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; margin-bottom: max(20px, env(safe-area-inset-bottom)); padding: 12px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); font-size: 12px; color: var(--muted); }
-    .copy-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 108px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--glass-soft); color: var(--muted); font-size: 13px; }
-    .copy-button:hover { color: var(--green); }
-    .copy-button .icon { width: 16px; height: 16px; }
-    dialog { width: min(400px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--glass-strong); color: var(--text); box-shadow: 0 24px 90px rgb(0 0 0 / 20%); }
-    dialog::backdrop { background: rgb(15 30 21 / 36%); }
-    .dialog-inner { padding: 24px; }
-    .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .dialog-heading h2 { margin: 0; font-size: 23px; line-height: 1.4; }
-    .close-button { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--glass-soft); }
-    .close-button:hover { background: var(--hover); }
-    .dialog-description { margin: 12px 0 20px; font-size: 14px; color: var(--muted); }
-    .qr-area { display: grid; place-items: center; min-height: 272px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--glass-soft); text-align: center; }
-    .qr-frame { position: relative; width: min(272px, 100%); aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #fff; }
-    /* Show the complete QR and its white margin from the supplied portrait image. */
+    .notice-title { color: var(--text); font-weight: 700; }
+    .contact-panel { width: 100%; max-width: 470px; justify-self: end; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+    .contact-copy { min-width: 0; display: grid; justify-items: start; align-content: center; gap: 10px; }
+    .contact-copy h2 { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 740; }
+    .contact-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .save-qr { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border-radius: 11px; background: #2f78ad; color: #ffffff; font-size: 13px; font-weight: 700; transition: background-color .18s, transform .18s; }
+    .save-qr:hover { transform: translateY(-1px); background: #286b9e; }
+    .qr-frame { position: relative; width: clamp(116px, 15vw, 164px); aspect-ratio: 1; flex: 0 0 auto; overflow: hidden; border: 1px solid #e8eef2; border-radius: 13px; background: #ffffff; }
     .qr-image { position: absolute; left: -16.1290323%; top: -54.8387097%; width: 132.2580645%; max-width: none; height: auto; }
-    .qr-state { color: var(--muted); font-size: 14px; }
-    .qr-state strong { display: block; color: var(--text); font-size: 15px; }
-    .qr-state p { margin: 8px 0 0; }
-    .retry-button { min-height: 44px; margin-top: 8px; padding: 9px 12px; border: 0; background: transparent; color: var(--green); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
-    .dialog-actions { display: flex; gap: 10px; margin-top: 18px; }
-    .dialog-action { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass-soft); color: var(--text); font-size: 14px; }
-    .dialog-action.primary { flex: 1; background: var(--button-fill); border-color: var(--green); color: var(--on-green); }
-    .dialog-action:hover { filter: brightness(.95); }
-    .toast { position: fixed; z-index: 20; bottom: max(25px, env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 12px); max-width: calc(100% - 32px); padding: 12px 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--toast-surface); color: var(--toast-text); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; text-align: center; }
-    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+    .site-footer { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0 max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .copy-button { min-height: 44px; min-width: 108px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); font-size: 13px; transition: border-color .18s, background-color .18s, color .18s; }
+    .copy-button:hover { border-color: #b6d9ef; color: var(--blue-deep); background: var(--hover); }
+    .copy-button .icon { width: 16px; height: 16px; }
+    .toast { position: fixed; z-index: 20; bottom: max(25px, env(safe-area-inset-bottom)); left: 50%; max-width: calc(100% - 32px); padding: 12px 19px; transform: translate(-50%, 12px); border: 1px solid var(--line); border-radius: 12px; background: var(--toast-surface); color: var(--toast-text); font-size: 14px; opacity: 0; pointer-events: none; text-align: center; transition: opacity .2s, transform .2s; }
+    .toast.visible { transform: translate(-50%, 0); opacity: 1; }
     [hidden] { display: none !important; }
-    body.has-modal { overflow: hidden; }
     @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-      .site-header, .site-footer, .notice, .link-card, dialog, .toast, .skip-link {
-        -webkit-backdrop-filter: blur(8px) saturate(1.05);
-        backdrop-filter: blur(8px) saturate(1.05);
-      }
+      .site-header, .site-footer, .notice, .link-card, .contact-panel, .skip-link, .toast { -webkit-backdrop-filter: blur(8px) saturate(1.05); backdrop-filter: blur(8px) saturate(1.05); }
     }
-    @media (max-width: 900px) {
-      .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 850px) {
+      .page { width: min(100% - 40px, 620px); }
+      .home { min-height: auto; grid-template-columns: 1fr; gap: 20px; padding: 32px 0 42px; }
+      .content { padding: 0; }
+      .link-list { max-width: none; }
+      .contact-panel { max-width: none; justify-self: stretch; }
+      .site-footer { margin-top: 0; }
     }
     @media (max-width: 680px) {
-      .wrap { display: flex; flex-direction: column; width: calc(100% - 36px); min-height: 100vh; min-height: 100dvh; }
-      .site-header { min-height: 76px; flex-shrink: 0; padding-inline: 12px; border-radius: 17px; }
-      .brand { font-size: 17px; gap: 8px; }
-      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .page { width: min(100% - 32px, 500px); }
+      .site-header { height: 72px; }
+      .brand { gap: 9px; font-size: 16px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
       .header-nav { gap: 7px; }
       .contact-button { padding-inline: 14px; }
-      main { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding-block: 24px; }
-      .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .link-card { min-height: 164px; padding: 16px; border-radius: 17px; }
-      .link-card h2 { font-size: 20px; margin-top: 19px; }
-      .card-feature { min-height: 174px; }
-      .card-feature h2 { font-size: 18px; margin-top: 12px; }
-      .card-feature .card-description { font-size: 12px; }
-      .card-feature .feature-cta { margin-top: 10px; font-size: 12px; }
-      .card-description { font-size: 13px; }
-      .notice { margin-bottom: 16px; }
-      .site-footer { flex-shrink: 0; margin-top: 0; }
+      .home { padding: 31px 0 34px; }
+      h1 { margin: 14px 0 22px; font-size: clamp(38px, 10vw, 46px); }
+      .link-list { gap: 10px; }
+      .link-card { min-height: 72px; gap: 12px; padding: 11px 14px; border-radius: 17px; }
+      .card-icon { width: 42px; height: 42px; flex-basis: 42px; border-radius: 14px; }
+      .link-label { font-size: 14px; }
+      .card-description { font-size: 11px; }
+      .feature-cta { font-size: 11px; }
+      .contact-panel { gap: 10px; padding: 12px; border-radius: 17px; }
+      .contact-copy h2 { font-size: 15px; }
+      .contact-copy p { font-size: 11px; }
+      .save-qr { min-height: 40px; padding-inline: 11px; font-size: 12px; }
+      .qr-frame { width: clamp(108px, 34vw, 144px); }
+      .notice summary { min-height: 56px; padding-inline: 14px; }
+      .notice-copy { padding-inline: 14px; font-size: 12px; }
     }
-    @media (max-width: 360px) {
-      .wrap { width: calc(100% - 28px); }
-      .brand { font-size: 16px; }
-      .header-nav { gap: 6px; }
+    @media (max-width: 370px) {
+      .page { width: calc(100% - 28px); }
+      .brand { font-size: 15px; }
       .contact-button { padding-inline: 10px; }
-      .link-card { padding: 15px; }
-      .link-card h2 { font-size: 18px; }
-      .card-feature h2 { font-size: 16px; }
-      .dialog-inner { padding: 19px; }
-    }
-    @media (max-width: 300px) {
-      .site-header { flex-wrap: wrap; gap: 10px; }
-      .header-nav { margin-left: auto; }
-      .link-grid { grid-template-columns: 1fr; }
-      .site-footer { flex-wrap: wrap; }
+      .link-card { gap: 9px; padding-inline: 11px; }
+      .feature-cta { gap: 3px; font-size: 10px; }
+      .feature-cta .icon { width: 16px; height: 16px; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .qr-frame { width: min(100%, 164px); justify-self: start; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; animation: none !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -172,7 +178,6 @@
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="6.5" height="6.5" rx="1.2"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1.2"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1.2"/><path d="M14.5 17.75h6.5m-3.25-3.25V21"/></symbol>
-      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
       <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
       <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2.8 20v-2a6.2 6.2 0 0 1 12.4 0v2M16 4.9a3.3 3.3 0 0 1 0 6.3M21.2 20v-2a6.2 6.2 0 0 0-3.7-5.7"/></symbol>
@@ -182,18 +187,17 @@
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     </defs>
   </svg>
 
-  <div class="wrap">
+  <div class="page">
     <header class="site-header">
       <a href="#main" class="brand" aria-label="珊迪官网首页">
         <img class="brand-mark" src="shandi-avatar.png" alt="" width="38" height="38" decoding="async">
         <span>珊迪官网</span>
       </a>
       <nav class="header-nav" aria-label="主导航">
-        <button class="contact-button" type="button" data-open-business aria-haspopup="dialog" aria-controls="businessDialog">联系我</button>
+        <a class="contact-button" href="#contact">联系我</a>
         <button class="theme-button" type="button" id="themeToggle" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式">
           <svg class="icon icon-small moon-icon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon icon-small sun-icon" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -201,64 +205,61 @@
       </nav>
     </header>
 
-    <main id="main">
-      <h1 class="sr-only">珊迪官网导航</h1>
-
-      <details class="notice" id="notices">
-        <summary>
-          <span class="notice-lead"><svg class="icon icon-small" aria-hidden="true"><use href="#i-megaphone"/></svg>公告与使用说明</span>
-          <svg class="icon notice-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-        </summary>
-        <div class="notice-copy">
-          <p class="notice-title">☆珊迪全项目公告声明☆</p>
-          <p>本系列作品仅供学习研究，使用者的任何行为与应用珊迪无关，请在24小时内删除本应用[下载代表同意本协议]</p>
-          <p>若有侵权违法行为，请联系我方删除内容</p>
-          <p>本卡网均为自愿捐赠</p>
-          <p>不支持米八 下单默认同意</p>
-          <p>有事联系珊迪　恶意投诉拉黑删卡处理</p>
-        </div>
-      </details>
-
-      <section class="link-grid" aria-label="常用入口">
-        <a class="link-card card-feature" href="https://wqfk.cn/shop/shandi" target="_blank" rel="noopener noreferrer" aria-label="无手续卡网1，在新标签页打开">
-          <div class="card-top">
+    <main id="main" class="home">
+      <section class="content" aria-labelledby="home-title">
+        <h1 id="home-title">珊迪官网<br><span>导航</span></h1>
+        <nav class="link-list" aria-label="常用入口">
+          <a class="link-card card-feature" href="https://wqfk.cn/shop/shandi" target="_blank" rel="noopener noreferrer" aria-label="无手续卡网1，在新标签页打开">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
-            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg>
-          </div>
-          <h2>无手续卡网1</h2>
-          <p class="card-description">选购与订单查询</p>
-          <span class="feature-cta">前往卡网<svg class="icon icon-small" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-        </a>
+            <span class="link-copy"><span class="link-label">无手续卡网1</span><span class="card-description">选购与订单查询</span></span>
+            <span class="feature-cta">前往卡网<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
 
-        <a class="link-card card-feature" href="https://shop.bromk.cn/shop/shandi" target="_blank" rel="noopener noreferrer" aria-label="无手续卡网2，在新标签页打开">
-          <div class="card-top">
+          <a class="link-card card-feature" href="https://shop.bromk.cn/shop/shandi" target="_blank" rel="noopener noreferrer" aria-label="无手续卡网2，在新标签页打开">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
-            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg>
-          </div>
-          <h2>无手续卡网2</h2>
-          <p class="card-description">选购与订单查询</p>
-          <span class="feature-cta">前往卡网<svg class="icon icon-small" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-        </a>
+            <span class="link-copy"><span class="link-label">无手续卡网2</span><span class="card-description">选购与订单查询</span></span>
+            <span class="feature-cta">前往卡网<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
 
-        <a class="link-card" href="https://qm.qq.com/q/U6WDovSlyO" target="_blank" rel="noopener noreferrer" aria-label="加入QQ①群，在新标签页打开">
-          <div class="card-top">
+          <a class="link-card" href="https://qm.qq.com/q/U6WDovSlyO" target="_blank" rel="noopener noreferrer" aria-label="加入QQ①群，在新标签页打开">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
-            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg>
-          </div>
-          <h2>QQ ①群</h2>
-          <p class="card-description">交流分享，保持联系</p>
-        </a>
+            <span class="link-copy"><span class="link-label">QQ ①群</span><span class="card-description">交流分享，保持联系</span></span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
 
-        <a class="link-card" href="https://t.me/shandinb666" target="_blank" rel="noopener noreferrer" aria-label="加入TG群@shandinb666，在新标签页打开">
-          <div class="card-top">
+          <a class="link-card" href="https://t.me/shandinb666" target="_blank" rel="noopener noreferrer" aria-label="加入TG群@shandinb666，在新标签页打开">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span>
-            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+            <span class="link-copy"><span class="link-label">TG 群</span><span class="card-description">@shandinb666</span></span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </nav>
+
+        <details class="notice" id="notices">
+          <summary>
+            <span class="notice-lead"><svg class="icon icon-small" aria-hidden="true"><use href="#i-megaphone"/></svg>公告与使用说明</span>
+            <svg class="icon notice-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="notice-copy">
+            <p class="notice-title">☆珊迪全项目公告声明☆</p>
+            <p>本系列作品仅供学习研究，使用者的任何行为与应用珊迪无关，请在24小时内删除本应用[下载代表同意本协议]</p>
+            <p>若有侵权违法行为，请联系我方删除内容</p>
+            <p>本卡网均为自愿捐赠</p>
+            <p>不支持米八 下单默认同意</p>
+            <p>有事联系珊迪　恶意投诉拉黑删卡处理</p>
           </div>
-          <h2>TG 群</h2>
-          <p class="card-description">@shandinb666</p>
-        </a>
+        </details>
       </section>
 
+      <section class="contact-panel" id="contact" aria-labelledby="business-title">
+        <div class="contact-copy">
+          <h2 id="business-title">联系珊迪</h2>
+          <p>微信扫一扫，或保存图片后在微信中识别。</p>
+          <a class="save-qr" href="wechat-qr.jpg" download="珊迪-微信二维码.jpg">保存二维码</a>
+        </div>
+        <div class="qr-frame">
+          <img class="qr-image" src="wechat-qr.jpg" alt="珊迪微信二维码" width="820" height="1219" loading="lazy" decoding="async">
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -269,44 +270,13 @@
     </footer>
   </div>
 
-  <dialog id="businessDialog" aria-labelledby="business-title" aria-describedby="business-description">
-    <div class="dialog-inner">
-      <div class="dialog-heading">
-        <h2 id="business-title">联系珊迪</h2>
-        <button class="close-button" type="button" data-close-business aria-label="关闭联系我弹窗"><svg class="icon icon-small" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-      <p class="dialog-description" id="business-description">微信扫一扫，或保存图片后在微信中识别。</p>
-      <div class="qr-area" aria-live="polite" aria-atomic="true">
-        <div class="qr-frame" id="qrFrame" hidden><img class="qr-image" id="businessQr" alt="珊迪微信二维码" width="820" height="1219"></div>
-        <div class="qr-state" id="qrLoading">正在加载微信二维码…</div>
-        <div class="qr-state" id="qrError" hidden>
-          <strong>二维码加载失败</strong>
-          <p>请重试，或通过 TG 群联系珊迪。</p>
-          <button class="retry-button" type="button" id="retryQr">重新加载</button>
-          <a class="retry-button" href="https://t.me/shandinb666" target="_blank" rel="noopener noreferrer">加入 TG 群</a>
-        </div>
-      </div>
-      <div class="dialog-actions">
-        <a class="dialog-action primary" href="wechat-qr.jpg" download="珊迪-微信二维码.jpg">保存二维码</a>
-        <button class="dialog-action" type="button" data-close-business>关闭</button>
-      </div>
-    </div>
-  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const BUSINESS_QR_URL = 'wechat-qr.jpg';
     const SITE_ADDRESS = 'https://珊迪.xyz/';
     const root = document.documentElement;
     const themeButton = document.getElementById('themeToggle');
-    const dialog = document.getElementById('businessDialog');
-    const qrImage = document.getElementById('businessQr');
-    const qrFrame = document.getElementById('qrFrame');
-    const qrLoading = document.getElementById('qrLoading');
-    const qrError = document.getElementById('qrError');
-    let qrTimeout;
-    let qrStarted = false;
-    let lastOpener;
     let toastTimeout;
     let copyTimeout;
 
@@ -316,7 +286,7 @@
       themeButton.setAttribute('aria-label', label);
       themeButton.setAttribute('aria-pressed', String(isDark));
       themeButton.title = label;
-      document.querySelector('meta[name="theme-color"]').content = isDark ? '#17211b' : '#e4ded2';
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#14222d' : '#f5fbff';
     }
     syncThemeButton();
     themeButton.addEventListener('click', function () {
@@ -324,52 +294,6 @@
       try { localStorage.setItem('shandi-theme', root.dataset.theme); } catch (error) {}
       syncThemeButton();
     });
-
-    function showQrError() {
-      clearTimeout(qrTimeout);
-      qrFrame.hidden = true;
-      qrLoading.hidden = true;
-      qrError.hidden = false;
-    }
-    function loadQr() {
-      clearTimeout(qrTimeout);
-      qrStarted = true;
-      qrFrame.hidden = true;
-      qrError.hidden = true;
-      qrLoading.hidden = false;
-      qrImage.onload = function () {
-        clearTimeout(qrTimeout);
-        qrLoading.hidden = true;
-        qrError.hidden = true;
-        qrFrame.hidden = false;
-      };
-      qrImage.onerror = showQrError;
-      qrImage.removeAttribute('src');
-      qrTimeout = setTimeout(showQrError, 8000);
-      qrImage.src = BUSINESS_QR_URL;
-    }
-    document.querySelectorAll('[data-open-business]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        lastOpener = button;
-        dialog.showModal();
-        document.body.classList.add('has-modal');
-        if (!qrStarted) loadQr();
-      });
-    });
-    document.querySelectorAll('[data-close-business]').forEach(function (button) {
-      button.addEventListener('click', function () { dialog.close(); });
-    });
-    dialog.addEventListener('click', function (event) {
-      const bounds = dialog.getBoundingClientRect();
-      if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) {
-        dialog.close();
-      }
-    });
-    dialog.addEventListener('close', function () {
-      document.body.classList.remove('has-modal');
-      if (lastOpener) lastOpener.focus({ preventScroll: true });
-    });
-    document.getElementById('retryQr').addEventListener('click', loadQr);
 
     function showToast(message) {
       const toast = document.getElementById('toast');
